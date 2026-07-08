@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURUM — Objects of Enduring Desire</title>
+  <meta name="description" content="AURUM is a curated luxury house of rare objects — fragrances, leather goods, ceramics, and ritual objects of enduring desire." />
+  <meta name="keywords" content="luxury, fragrance, leather goods, ceramics, artisan, AURUM" />
+  <meta property="og:title" content="AURUM — Objects of Enduring Desire" />
+  <meta property="og:description" content="A curated luxury house of rare, handcrafted objects." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Custom Cursor -->
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <div class="cursor__dot"></div>
+    <div class="cursor__ring"></div>
+  </div>
+
+  <!-- Page Transition Overlay -->
+  <div class="page-transition" id="pageTransition" aria-hidden="true">
+    <div class="page-transition__bar"></div>
+    <span class="page-transition__logo">AURUM</span>
+  </div>
+
+  <!-- Navigation -->
+  <header class="nav" id="mainNav" role="banner">
+    <div class="nav__inner">
+      <button class="nav__menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+      <a href="#/" class="nav__logo" id="navLogo" aria-label="AURUM — Home">
+        <svg width="120" height="24" viewBox="0 0 120 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <text x="0" y="20" font-family="Cormorant Garamond, serif" font-size="22" font-weight="500" letter-spacing="8" fill="currentColor">AURUM</text>
+        </svg>
+      </a>
+      <nav class="nav__links" aria-label="Main navigation">
+        <a href="#/collection" class="nav__link" data-page="collection">Collection</a>
+        <a href="#/lookbook" class="nav__link" data-page="lookbook">Lookbook</a>
+        <a href="#/journal" class="nav__link" data-page="journal">Journal</a>
+        <a href="#/about" class="nav__link" data-page="about">Maison</a>
+      </nav>
+      <div class="nav__actions">
+        <button class="nav__icon-btn" id="searchBtn" aria-label="Search">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7.5" cy="7.5" r="5.5"/><path d="m13 13 3.5 3.5"/></svg>
+        </button>
+        <button class="nav__icon-btn" id="wishlistBtn" aria-label="Wishlist">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 15.5S2 11 2 6a3.9 3.9 0 0 1 7-2.4A3.9 3.9 0 0 1 16 6c0 5-7 9.5-7 9.5Z"/></svg>
+          <span class="nav__badge" id="wishlistBadge" aria-live="polite">0</span>
+        </button>
+        <button class="nav__icon-btn nav__cart-btn" id="cartBtn" aria-label="Cart">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 2h2l1.5 8.5h9L16 5H5"/><circle cx="7.5" cy="15" r="1"/><circle cx="13.5" cy="15" r="1"/></svg>
+          <span class="nav__badge" id="cartBadge" aria-live="polite">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Navigation menu">
+    <div class="mobile-menu__inner">
+      <nav class="mobile-menu__nav" aria-label="Mobile navigation">
+        <a href="#/" class="mobile-menu__link" data-page="home">Home</a>
+        <a href="#/collection" class="mobile-menu__link" data-page="collection">Collection</a>
+        <a href="#/lookbook" class="mobile-menu__link" data-page="lookbook">Lookbook</a>
+        <a href="#/journal" class="mobile-menu__link" data-page="journal">Journal</a>
+        <a href="#/about" class="mobile-menu__link" data-page="about">Maison</a>
+        <a href="#/contact" class="mobile-menu__link" data-page="contact">Contact</a>
+      </nav>
+      <div class="mobile-menu__footer">
+        <p>Objects of Enduring Desire</p>
+        <div class="mobile-menu__socials">
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="Pinterest">PT</a>
+          <a href="#" aria-label="Twitter">TW</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="mobile-menu__overlay" id="menuOverlay" aria-hidden="true"></div>
+
+  <!-- Search Overlay -->
+  <div class="search-overlay" id="searchOverlay" role="search" aria-label="Site search">
+    <button class="search-overlay__close" id="searchClose" aria-label="Close search">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16"/></svg>
+    </button>
+    <div class="search-overlay__inner">
+      <div class="search-overlay__label">Search</div>
+      <input type="search" class="search-overlay__input" id="searchInput" placeholder="What are you looking for?" aria-label="Search products" autocomplete="off" />
+      <div class="search-overlay__results" id="searchResults" aria-live="polite"></div>
+      <div class="search-overlay__suggestions">
+        <span class="search-overlay__tag">Fragrances</span>
+        <span class="search-overlay__tag">Leather</span>
+        <span class="search-overlay__tag">Ceramics</span>
+        <span class="search-overlay__tag">Candles</span>
+        <span class="search-overlay__tag">Silk</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div class="cart-drawer" id="cartDrawer" role="complementary" aria-label="Shopping cart">
+    <div class="cart-drawer__header">
+      <h2 class="cart-drawer__title">Cart</h2>
+      <button class="cart-drawer__close" id="cartClose" aria-label="Close cart">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16"/></svg>
+      </button>
+    </div>
+    <div class="cart-drawer__body" id="cartBody" aria-live="polite">
+      <div class="cart-drawer__empty" id="cartEmpty">
+        <div class="cart-drawer__empty-icon" aria-hidden="true">○</div>
+        <p>Your cart is empty</p>
+        <a href="#/collection" class="btn btn--ghost btn--sm" id="cartShopLink">Begin Shopping</a>
+      </div>
+      <div class="cart-drawer__items" id="cartItems"></div>
+    </div>
+    <div class="cart-drawer__footer" id="cartFooter">
+      <div class="cart-drawer__subtotal">
+        <span>Subtotal</span>
+        <span id="cartSubtotal">$0</span>
+      </div>
+      <p class="cart-drawer__note">Shipping and taxes calculated at checkout</p>
+      <button class="btn btn--primary btn--full" id="checkoutBtn">Proceed to Checkout</button>
+      <a href="#/collection" class="btn btn--ghost btn--full" id="continueShoppingBtn">Continue Shopping</a>
+    </div>
+  </div>
+  <div class="cart-drawer__overlay" id="cartOverlay" aria-hidden="true"></div>
+
+  <!-- Main Content -->
+  <main id="app" role="main">
+    <!-- Pages rendered here by router -->
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" id="mainFooter" role="contentinfo">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <div class="footer__logo">AURUM</div>
+        <p class="footer__tagline">Objects of Enduring Desire</p>
+        <div class="footer__socials">
+          <a href="#" class="footer__social" aria-label="Instagram">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="3"/><circle cx="8" cy="8" r="3"/><circle cx="12" cy="4" r="0.5" fill="currentColor"/></svg>
+          </a>
+          <a href="#" class="footer__social" aria-label="Pinterest">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M6 14c.5-2 1-4 1.5-5.5.3.5.8.8 1.5.8 2 0 3-2 3-4a3 3 0 0 0-3-3c-2.3 0-3.5 1.7-3.5 3.5 0 .8.3 1.5 1 2 .1.1.2 0 .3-.1l.2-.6"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer__links">
+        <div class="footer__col">
+          <h3 class="footer__col-title">Shop</h3>
+          <a href="#/collection" class="footer__link">All Products</a>
+          <a href="#/collection?cat=fragrance" class="footer__link">Fragrances</a>
+          <a href="#/collection?cat=leather" class="footer__link">Leather Goods</a>
+          <a href="#/collection?cat=ceramic" class="footer__link">Ceramics</a>
+          <a href="#/collection?cat=candle" class="footer__link">Candles</a>
+        </div>
+        <div class="footer__col">
+          <h3 class="footer__col-title">Maison</h3>
+          <a href="#/about" class="footer__link">Our Story</a>
+          <a href="#/lookbook" class="footer__link">Lookbook</a>
+          <a href="#/journal" class="footer__link">Journal</a>
+          <a href="#/contact" class="footer__link">Contact</a>
+        </div>
+        <div class="footer__col">
+          <h3 class="footer__col-title">Service</h3>
+          <a href="#" class="footer__link">Shipping & Returns</a>
+          <a href="#" class="footer__link">Care Guide</a>
+          <a href="#" class="footer__link">Privacy Policy</a>
+          <a href="#" class="footer__link">Terms</a>
+        </div>
+      </div>
+      <div class="footer__newsletter">
+        <h3 class="footer__col-title">The AURUM Edit</h3>
+        <p>Curated stories, new arrivals, and private events.</p>
+        <form class="footer__form" id="footerNewsletterForm" novalidate>
+          <input type="email" class="footer__input" placeholder="Your email address" aria-label="Email address for newsletter" required />
+          <button type="submit" class="footer__submit" aria-label="Subscribe">→</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2026 AURUM. All rights reserved. Crafted with intent.</p>
+      <p>Made in Paris, London, Tokyo.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
